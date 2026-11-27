@@ -94,6 +94,16 @@ Gerência de estado: **Provider + ChangeNotifier**, que é simples e o padrão m
 
 ## 8. Pendências
 
-- [ ] Instalar o Flutter SDK (ainda não está na máquina)
-- [ ] Criar o repositório `CofreMobile3` no GitHub e fazer o primeiro push
-- [ ] Confirmar com o professor se o backend reaproveitado do Tópicos 2 é aceito ou se o foco precisa ser só o app
+- [x] Criar o repositório `CofreMobile3` no GitHub (martinsotavio) e fazer o primeiro push
+- [x] Backend reaproveitado do Tópicos 2: aceito, fica como está
+- [ ] **Fase 0 em cada PC:** Flutter SDK + Android Studio/emulador + `flutter doctor` ok
+- [ ] **Próximo passo:** Fase 1, criar `app/` com `flutter create` e montar a estrutura de pastas
+
+## 9. Retomar em outro PC
+
+```bash
+git clone https://github.com/martinsotavio/CofreMobile3.git
+cd CofreMobile3/backend && npm install && cp .env.example .env   # preencher JWT_SECRET e VAULT_KEY
+npx prisma migrate deploy && npm test                            # confere se a API está ok
+flutter doctor                                                   # confere o ambiente mobile
+```
