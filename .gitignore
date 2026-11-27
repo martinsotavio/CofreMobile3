@@ -1,0 +1,24 @@
+# Backend (Node)
+node_modules/
+.env
+*.db
+*.db-journal
+coverage/
+
+# App (Flutter/Dart)
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+*.iml
+.idea/
+app/android/local.properties
+app/android/key.properties
+app/ios/Flutter/Generated.xcconfig
+app/ios/Pods/
+
+# Sistema
+.DS_Store
