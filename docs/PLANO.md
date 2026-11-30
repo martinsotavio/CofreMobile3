@@ -103,7 +103,8 @@ persistência, integração externa, recurso do dispositivo, documento do projet
 - [x] Fases 1–7: app completo (auth, 2FA, cofre, pastas, lixeira, conta)
 - [x] Fase 8: E2E rodando no emulador (`app/tool/e2e.sh`), testes de unidade/widget
 - [~] Fase 9: biometria e limpeza da área de transferência feitas; FLAG_SECURE pendente
-- [ ] Fase 10: documento do projeto (itens 5.1–5.4 do enunciado), README do app, prints, APK de release, vídeo
+- [x] Documento do projeto (`docs/DOCUMENTACAO.md`) e README
+- [ ] Fase 10: prints, APK de release, vídeo
 
 ### PC com pouca RAM (7 GB)
 
