@@ -1,24 +1,17 @@
-# CofreMobile3 — Cofre de Senhas Mobile
+# Cofre de Senhas Mobile
 
 Trabalho da disciplina Desenvolvimento Mobile III.
 
-Versão mobile (Flutter) do Cofre de Senhas feito em Tópicos de Desenvolvimento 2. As regras de negócio são as mesmas: conta com login JWT, verificação em duas etapas (TOTP), senhas cifradas no servidor (AES-256-GCM), pastas, lixeira com 30 dias e histórico de acesso.
-
-## Estrutura
-
-```
-CofreMobile3/
-├── backend/   API Node.js + Express + Prisma (veio do projeto de Tópicos 2)
-├── app/       App Flutter (Dart), criado com `flutter create`
-└── docs/      Plano de execução e regras de negócio
-```
+Versão mobile do Cofre de Senhas feito em Tópicos de Desenvolvimento 2. A API em Node.js é a mesma; o front-end em React virou um app Flutter para Android. O usuário cria uma conta, faz login (JWT), ativa a verificação em duas etapas e guarda suas senhas em pastas. As senhas ficam cifradas no banco (AES-256-GCM) e só aparecem quando o usuário toca para ver. O que é excluído vai para a lixeira e pode ser restaurado em até 30 dias.
 
 ## Tecnologias
 
-- App: Flutter, Dart, dio (HTTP), flutter_secure_storage (token), go_router, flutter_test e integration_test
-- API: Node.js, Express, Prisma, SQLite, JWT, bcrypt, otplib (2FA), zod, Jest e Supertest
+- App: Flutter 3.50, Dart, Provider, go_router, dio, flutter_secure_storage, local_auth (biometria), shared_preferences, mocktail e integration_test
+- Back-end: Node.js, Express, Prisma, SQLite, JWT, bcrypt, otplib (2FA), zod, Jest e Supertest
 
 ## Como rodar
+
+Precisa do Node.js 22 ou superior, do Flutter e de um emulador Android (ou celular com depuração USB).
 
 API:
 
@@ -30,23 +23,48 @@ npx prisma migrate deploy
 npm run dev
 ```
 
-App (em outro terminal, com emulador aberto ou celular conectado):
+A API roda em http://localhost:3000 e a documentação das rotas fica em http://localhost:3000/docs.
+
+App (em outro terminal, com o emulador aberto):
 
 ```bash
 cd app
 flutter pub get
-flutter run --dart-define=API_URL=http://10.0.2.2:3000   # emulador Android
+flutter run
 ```
 
-No emulador Android, `10.0.2.2` é o `localhost` do computador. Em celular físico, use o IP do PC na rede (ex.: `http://192.168.0.10:3000`).
+O app procura a API em `http://10.0.2.2:3000`, que é o `localhost` do computador visto de dentro do emulador. Num celular de verdade, passar o IP do PC na rede:
+
+```bash
+flutter run --dart-define=API_URL=http://192.168.0.10:3000
+```
+
+Para gerar o APK:
+
+```bash
+flutter build apk --release --dart-define=API_URL=http://192.168.0.10:3000
+```
 
 ## Testes
 
 ```bash
-cd backend && npm test
-cd app && flutter test
-cd app && flutter test integration_test
+cd backend
+npm test
 ```
+
+```bash
+cd app
+flutter test
+```
+
+Teste ponta a ponta no emulador (com a API rodando):
+
+```bash
+cd app
+flutter test integration_test
+```
+
+Em PC com pouca memória, `app/tool/e2e.sh` faz o mesmo rodando um processo pesado por vez.
 
 ## Autor
 
