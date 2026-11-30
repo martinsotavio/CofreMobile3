@@ -104,7 +104,9 @@ persistência, integração externa, recurso do dispositivo, documento do projet
 - [x] Fase 8: E2E rodando no emulador (`app/tool/e2e.sh`), testes de unidade/widget
 - [~] Fase 9: biometria e limpeza da área de transferência feitas; FLAG_SECURE pendente
 - [x] Documento do projeto (`docs/DOCUMENTACAO.md`) e README
-- [ ] Fase 10: prints, APK de release, vídeo
+- [ ] Fase 10: prints, APK de release, roteiro + usuário de demonstração, vídeo
+- [ ] **Confirmar com o professor:** a seção 7 "Apresentação Final" do enunciado está vazia. A seção 6 pede vídeo de ~5 min
+  (objetivo, funcionalidades, execução, decisões técnicas). Provavelmente vídeo + apresentação ao vivo: ver prazo e duração
 
 ### PC com pouca RAM (7 GB)
 
