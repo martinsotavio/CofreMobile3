@@ -94,10 +94,22 @@ Gerência de estado: **Provider + ChangeNotifier**, que é simples e o padrão m
 
 ## 8. Pendências
 
-- [x] Criar o repositório `CofreMobile3` no GitHub (martinsotavio) e fazer o primeiro push
-- [x] Backend reaproveitado do Tópicos 2: aceito, fica como está
-- [ ] **Fase 0 em cada PC:** Flutter SDK + Android Studio/emulador + `flutter doctor` ok
-- [ ] **Próximo passo:** Fase 1, criar `app/` com `flutter create` e montar a estrutura de pastas
+Enunciado oficial: `DesenvMobile-III-TrabalhoFinal.pdf` (fora do repo). Pede app Flutter, gerenciamento de estado,
+persistência, integração externa, recurso do dispositivo, documento do projeto, APK e vídeo de ~5 min.
+
+- [x] Repositório `CofreMobile3` no GitHub (martinsotavio)
+- [x] Backend reaproveitado do Tópicos 2: aceito, fica como está (Jest: 86/86)
+- [x] Fase 0: Flutter SDK, Android SDK, JDK 21 em `~/development/jdk-21`, emulador `cofre_leve`
+- [x] Fases 1–7: app completo (auth, 2FA, cofre, pastas, lixeira, conta)
+- [x] Fase 8: E2E rodando no emulador (`app/tool/e2e.sh`), testes de unidade/widget
+- [~] Fase 9: biometria e limpeza da área de transferência feitas; FLAG_SECURE pendente
+- [ ] Fase 10: documento do projeto (itens 5.1–5.4 do enunciado), README do app, prints, APK de release, vídeo
+
+### PC com pouca RAM (7 GB)
+
+Rodar **um processo pesado por vez**: Gradle e emulador juntos travaram o PC em 30/11.
+`app/tool/e2e.sh` faz isso em sequência. O Gradle está limitado a 1,5 GB em `android/gradle.properties`
+e o emulador roda com teto de 2,5 GB (`systemd-run -p MemoryMax`).
 
 ## 9. Retomar em outro PC
 
