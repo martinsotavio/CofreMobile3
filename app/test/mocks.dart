@@ -2,6 +2,7 @@ import 'package:cofre_mobile/core/api_client.dart';
 import 'package:cofre_mobile/services/auth_service.dart';
 import 'package:cofre_mobile/services/biometria_service.dart';
 import 'package:cofre_mobile/services/credencial_service.dart';
+import 'package:cofre_mobile/services/lixeira_service.dart';
 import 'package:cofre_mobile/services/pasta_service.dart';
 import 'package:cofre_mobile/services/preferencias_service.dart';
 import 'package:cofre_mobile/services/token_storage.dart';
@@ -17,6 +18,8 @@ class MockUsuarioService extends Mock implements UsuarioService {}
 class MockCredencialService extends Mock implements CredencialService {}
 
 class MockPastaService extends Mock implements PastaService {}
+
+class MockLixeiraService extends Mock implements LixeiraService {}
 
 class MockTokenStorage extends Mock implements TokenStorage {}
 

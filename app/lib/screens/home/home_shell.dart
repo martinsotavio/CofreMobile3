@@ -22,7 +22,15 @@ class HomeShell extends StatelessWidget {
 
   void _irPara(BuildContext context, int indice) {
     shell.goBranch(indice, initialLocation: indice == shell.currentIndex);
-    // recarrega a aba ao entrar: outra aba pode ter mudado os dados (ex.: restaurar da lixeira)
+    recarregarAba(context, indice);
+  }
+
+  /// Rotas das abas, na ordem dos destinos (o menu lateral usa para achar o índice).
+  static const rotas = ['/cofre', '/pastas', '/lixeira', '/conta'];
+
+  /// Recarrega a aba ao entrar: outra aba pode ter mudado os dados (ex.: restaurar da lixeira).
+  /// As abas ficam vivas no IndexedStack, então sem isso mostrariam dados antigos.
+  static void recarregarAba(BuildContext context, int indice) {
     switch (indice) {
       case 0:
         context.read<CofreState>().carregar();

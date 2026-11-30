@@ -1,6 +1,9 @@
 import '../core/api_client.dart';
 import '../models/lixeira.dart';
 
+/// Resultado de restaurar um item da lixeira.
+typedef Restauracao = ({String nome, bool semPasta});
+
 /// `/lixeira`
 class LixeiraService {
   LixeiraService(this._api);
@@ -9,10 +12,15 @@ class LixeiraService {
   Future<ConteudoLixeira> listar() async =>
       ConteudoLixeira.fromJson(await _api.get('/lixeira') as Map<String, dynamic>);
 
-  /// Devolve o nome final: ganha " (restaurada)" se já houver pasta com o mesmo nome (RN13).
-  Future<String> restaurar(ItemLixeira item) async {
+  /// Restaura e diz como o item voltou (RN13):
+  /// - pasta com nome repetido volta como "Nome (restaurada)";
+  /// - senha cuja pasta também está na lixeira volta sem pasta.
+  Future<Restauracao> restaurar(ItemLixeira item) async {
     final json = await _api.post('${_caminho(item)}/restaurar') as Map<String, dynamic>;
-    return (json['nome'] ?? json['titulo']) as String;
+    return (
+      nome: (json['nome'] ?? json['titulo']) as String,
+      semPasta: item is CredencialExcluida && item.nomePasta != null && json['pastaId'] == null,
+    );
   }
 
   Future<void> excluirDeVez(ItemLixeira item) => _api.delete(_caminho(item));

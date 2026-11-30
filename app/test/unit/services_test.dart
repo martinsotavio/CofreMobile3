@@ -82,13 +82,39 @@ void main() {
       when(() => api.post(any())).thenAnswer((_) async => {'id': 1, 'nome': 'Trabalho (restaurada)'});
       final service = LixeiraService(api);
 
-      final nome = await service.restaurar(PastaExcluida(id: 1, nome: 'Trabalho', excluidoEm: agora, expiraEm: agora));
-      expect(nome, 'Trabalho (restaurada)'); // RN13
+      final r = await service.restaurar(PastaExcluida(id: 1, nome: 'Trabalho', excluidoEm: agora, expiraEm: agora));
+      expect(r.nome, 'Trabalho (restaurada)'); // RN13
+      expect(r.semPasta, isFalse);
       verify(() => api.post('/lixeira/pastas/1/restaurar')).called(1);
 
       when(() => api.post(any())).thenAnswer((_) async => {'id': 2, 'titulo': 'Netflix', 'pastaId': null});
       await service.restaurar(CredencialExcluida(id: 2, nome: 'Netflix', excluidoEm: agora, expiraEm: agora));
       verify(() => api.post('/lixeira/credenciais/2/restaurar')).called(1);
+    });
+
+    test('senha cuja pasta também está na lixeira volta sem pasta (RN13)', () async {
+      when(() => api.post(any())).thenAnswer((_) async => {'id': 2, 'titulo': 'Netflix', 'pastaId': null});
+      final r = await LixeiraService(api).restaurar(
+          CredencialExcluida(id: 2, nome: 'Netflix', excluidoEm: agora, expiraEm: agora, nomePasta: 'Lazer'));
+      expect(r.semPasta, isTrue);
+    });
+
+    test('senha cuja pasta continua ativa volta para a pasta', () async {
+      when(() => api.post(any())).thenAnswer((_) async => {'id': 2, 'titulo': 'Netflix', 'pastaId': 7});
+      final r = await LixeiraService(api).restaurar(
+          CredencialExcluida(id: 2, nome: 'Netflix', excluidoEm: agora, expiraEm: agora, nomePasta: 'Lazer'));
+      expect(r.semPasta, isFalse);
+    });
+
+    test('excluir agora e esvaziar usam DELETE nas rotas certas', () async {
+      when(() => api.delete(any())).thenAnswer((_) async => null);
+      final service = LixeiraService(api);
+      await service.excluirDeVez(PastaExcluida(id: 1, nome: 'X', excluidoEm: agora, expiraEm: agora));
+      await service.excluirDeVez(CredencialExcluida(id: 2, nome: 'Y', excluidoEm: agora, expiraEm: agora));
+      await service.esvaziar();
+      verify(() => api.delete('/lixeira/pastas/1')).called(1);
+      verify(() => api.delete('/lixeira/credenciais/2')).called(1);
+      verify(() => api.delete('/lixeira')).called(1);
     });
   });
 }

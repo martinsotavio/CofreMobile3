@@ -2,6 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../screens/home/home_shell.dart';
 import '../state/sessao_state.dart';
 import 'dialogos.dart';
 
@@ -13,6 +14,8 @@ class AppDrawer extends StatelessWidget {
   Widget build(BuildContext context) {
     final usuario = context.watch<SessaoState>().usuario;
     void ir(String rota) {
+      // recarrega antes de fechar o drawer (depois o context dele está saindo da árvore)
+      HomeShell.recarregarAba(context, HomeShell.rotas.indexOf(rota));
       Navigator.pop(context);
       context.go(rota);
     }

@@ -73,6 +73,7 @@ class _PastasScreenState extends State<PastasScreen> {
       drawer: const AppDrawer(),
       appBar: AppBar(title: const Text('Pastas')),
       floatingActionButton: FloatingActionButton(
+        heroTag: 'fab_pastas', // abas vivas ao mesmo tempo: a tag padrão repetida quebra a animação
         key: const Key('pastas_nova'),
         tooltip: 'Nova pasta',
         onPressed: _criar,

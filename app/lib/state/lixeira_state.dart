@@ -11,11 +11,11 @@ class LixeiraState extends Carregavel {
 
   Future<void> carregar() => executarCarregamento(() async => _conteudo = await _service.listar());
 
-  /// Devolve o nome com que o item voltou (pode ganhar "(restaurada)").
-  Future<String> restaurar(ItemLixeira item) async {
-    final nome = await _service.restaurar(item);
+  /// Devolve como o item voltou (pode ganhar "(restaurada)" ou voltar sem pasta).
+  Future<Restauracao> restaurar(ItemLixeira item) async {
+    final resultado = await _service.restaurar(item);
     await carregar();
-    return nome;
+    return resultado;
   }
 
   Future<void> excluirDeVez(ItemLixeira item) async {

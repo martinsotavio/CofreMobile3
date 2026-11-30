@@ -102,6 +102,7 @@ class _CofreScreenState extends State<CofreScreen> {
         ),
       ),
       floatingActionButton: FloatingActionButton.extended(
+        heroTag: 'fab_cofre', // abas vivas ao mesmo tempo: a tag padrão repetida quebra a animação
         key: const Key('cofre_nova'),
         onPressed: _novaSenha,
         icon: Icon(semTotp ? Icons.lock_outline : Icons.add),

@@ -25,7 +25,7 @@ GoRouter criarRouter(SessaoState sessao) {
   return GoRouter(
     navigatorKey: raiz,
     initialLocation: '/splash',
-    refreshListenable: _MudancaDeStatus(sessao),
+    refreshListenable: MudancaDeStatus(sessao),
     redirect: (context, state) {
       final local = state.matchedLocation;
       return switch (sessao.status) {
@@ -80,8 +80,8 @@ GoRouter criarRouter(SessaoState sessao) {
 /// Avisa o roteador só quando o *status* da sessão muda (logado, deslogado, bloqueado).
 /// Usar o próprio [SessaoState] faria qualquer atualização do usuário (ex.: ativar 2FA)
 /// reconstruir a pilha de rotas no meio de um `pop`, recriando a tela que estava saindo.
-class _MudancaDeStatus extends ChangeNotifier {
-  _MudancaDeStatus(this._sessao) : _ultimo = _sessao.status {
+class MudancaDeStatus extends ChangeNotifier {
+  MudancaDeStatus(this._sessao) : _ultimo = _sessao.status {
     _sessao.addListener(_aoMudar);
   }
 

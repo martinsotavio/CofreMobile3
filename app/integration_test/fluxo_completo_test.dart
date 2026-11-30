@@ -42,10 +42,10 @@ void main() {
 
   Finder aba(String nome) => find.descendant(of: find.byType(BottomNavigationBar), matching: find.text(nome));
 
-  testWidgets('cadastro → 2FA → guardar senha → revelar → lixeira → restaurar', (tester) async {
+  /// Conta nova, já com 2FA ativo (RN07 exige 2FA para guardar senhas).
+  Future<void> cadastrarComTotp(WidgetTester tester) async {
     await const FlutterSecureStorage().deleteAll(); // começa deslogado
     final email = 'e2e${DateTime.now().millisecondsSinceEpoch}@teste.com';
-    const senhaSite = 'MinhaSenha#123';
 
     await app.main();
     await esperar(tester, find.byKey(const Key('login_email')));
@@ -71,6 +71,11 @@ void main() {
     await tocar(tester, find.byKey(const Key('2fa_confirmar')));
     await esperar(tester, find.text('Verificação em duas etapas ativada!'));
     await sumir(tester, find.byType(MaterialBanner));
+  }
+
+  testWidgets('cadastro → 2FA → guardar senha → revelar → lixeira → restaurar', (tester) async {
+    const senhaSite = 'MinhaSenha#123';
+    await cadastrarComTotp(tester);
 
     // 4. Guardar uma senha
     await tocar(tester, find.byKey(const Key('cofre_nova')));
@@ -107,5 +112,60 @@ void main() {
     // 8. Volta para o cofre
     await tocar(tester, aba('Cofre'));
     await esperar(tester, find.text('Gmail'));
+  });
+
+  testWidgets('pasta vai para a lixeira com as senhas e volta como "(restaurada)"', (tester) async {
+    await cadastrarComTotp(tester);
+
+    Future<void> criarPasta(String nome) async {
+      await tocar(tester, aba('Pastas'));
+      await tocar(tester, find.byKey(const Key('pastas_nova')));
+      await esperar(tester, find.text('Nova pasta'));
+      await tester.enterText(find.byType(TextFormField).last, nome);
+      await tocar(tester, find.widgetWithText(FilledButton, 'Criar'));
+      await esperar(tester, find.text('Pasta "$nome" criada'));
+    }
+
+    // 1. Pasta "Trabalho" com uma senha dentro
+    await criarPasta('Trabalho');
+    await tocar(tester, aba('Cofre'));
+    await tocar(tester, find.byKey(const Key('cofre_nova')));
+    await esperar(tester, find.byKey(const Key('form_titulo')));
+    await tester.enterText(find.byKey(const Key('form_titulo')), 'Slack');
+    await tester.enterText(find.byKey(const Key('form_senha')), 'Slack#2026');
+    await tocar(tester, find.byType(DropdownButtonFormField<int?>));
+    await tocar(tester, find.text('Trabalho').last);
+    await tocar(tester, find.byKey(const Key('form_salvar')));
+    await esperar(tester, find.text('Slack'));
+
+    // 2. Nome de pasta é único (RN10)
+    await tocar(tester, aba('Pastas'));
+    await esperar(tester, find.text('1 senha'));
+    await tocar(tester, find.byKey(const Key('pastas_nova')));
+    await tester.enterText(find.byType(TextFormField).last, 'Trabalho');
+    await tocar(tester, find.widgetWithText(FilledButton, 'Criar'));
+    await esperar(tester, find.text('Já existe uma pasta com esse nome'));
+
+    // 3. Excluir a pasta leva a senha junto (RN11)
+    await tocar(tester, find.byIcon(Icons.more_vert));
+    await tocar(tester, find.text('Excluir'));
+    await esperar(tester, find.textContaining('e as 1 senha(s) dentro dela'));
+    await tocar(tester, find.widgetWithText(FilledButton, 'Excluir'));
+    await esperar(tester, find.text('Pasta enviada para a lixeira'));
+    await tocar(tester, aba('Cofre'));
+    await esperar(tester, find.text('Seu cofre está vazio'));
+
+    // 4. Cria outra "Trabalho" e restaura a antiga: volta renomeada (RN13)
+    await criarPasta('Trabalho');
+    await tocar(tester, aba('Lixeira'));
+    await esperar(tester, find.textContaining('Pasta com 1 senha: Slack'));
+    await tocar(tester, find.text('Restaurar'));
+    await esperar(tester, find.text('Restaurada como "Trabalho (restaurada)"'));
+
+    // 5. A senha voltou junto com a pasta
+    await tocar(tester, aba('Pastas'));
+    await esperar(tester, find.text('Trabalho (restaurada)'));
+    await tocar(tester, aba('Cofre'));
+    await esperar(tester, find.text('Slack'));
   });
 }

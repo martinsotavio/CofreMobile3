@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../core/api_exception.dart';
 import '../../core/formatters.dart';
 import '../../models/lixeira.dart';
+import '../../services/lixeira_service.dart';
 import '../../state/lixeira_state.dart';
 import '../../widgets/app_drawer.dart';
 import '../../widgets/dialogos.dart';
@@ -27,10 +28,9 @@ class _LixeiraScreenState extends State<LixeiraScreen> {
 
   Future<void> _restaurar(ItemLixeira item) async {
     try {
-      final nome = await context.read<LixeiraState>().restaurar(item);
+      final r = await context.read<LixeiraState>().restaurar(item);
       if (!mounted) return;
-      // RN13: pasta com nome repetido volta como "Nome (restaurada)"
-      context.mostrarMensagem(nome == item.nome ? '"$nome" restaurada' : 'Restaurada como "$nome"');
+      context.mostrarMensagem(mensagemRestauracao(item, r));
     } on ApiException catch (e) {
       if (mounted) context.mostrarErro(e);
     }
@@ -123,6 +123,23 @@ class _LixeiraScreenState extends State<LixeiraScreen> {
   }
 }
 
+/// Texto do aviso depois de restaurar (RN13). Público para os testes.
+String mensagemRestauracao(ItemLixeira item, Restauracao r) {
+  if (r.semPasta) {
+    final pasta = (item as CredencialExcluida).nomePasta;
+    return '"${r.nome}" restaurada sem pasta: a pasta "$pasta" está na lixeira';
+  }
+  return r.nome == item.nome ? '"${r.nome}" restaurada' : 'Restaurada como "${r.nome}"';
+}
+
+/// "Pasta com 2 senhas: Gmail, Banco" — mostra até 3 nomes (RN11: as senhas vão junto com a pasta).
+String descreverPasta(List<String> titulos) {
+  if (titulos.isEmpty) return 'Pasta vazia';
+  final qtd = titulos.length == 1 ? '1 senha' : '${titulos.length} senhas';
+  final nomes = titulos.take(3).join(', ') + (titulos.length > 3 ? '…' : '');
+  return 'Pasta com $qtd: $nomes';
+}
+
 class _ItemLixeiraCard extends StatelessWidget {
   const _ItemLixeiraCard({required this.item, required this.onRestaurar, required this.onExcluir});
 
@@ -136,7 +153,7 @@ class _ItemLixeiraCard extends StatelessWidget {
     final (icone, detalhe) = switch (item) {
       PastaExcluida(:final credenciais) => (
           Icons.folder_outlined,
-          credenciais.isEmpty ? 'Pasta vazia' : 'Pasta com ${credenciais.length} senha(s)',
+          descreverPasta(credenciais.map((c) => c.titulo).toList()),
         ),
       CredencialExcluida(:final login, :final nomePasta) => (
           Icons.key_outlined,
