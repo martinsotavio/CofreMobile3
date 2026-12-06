@@ -4,6 +4,9 @@ Trabalho da disciplina Desenvolvimento Mobile III.
 
 Repositório: https://github.com/martinsotavio/CofreMobile3
 
+- APK para Android: https://github.com/martinsotavio/CofreMobile3/releases/download/v1.0/CofreMobile3.apk
+- Vídeo da apresentação: https://youtu.be/FGDNqkjsaQo
+
 Versão mobile do Cofre de Senhas feito em Tópicos de Desenvolvimento 2. A API em Node.js é a mesma; o front-end em React virou um app Flutter para Android. O usuário cria uma conta, faz login (JWT), ativa a verificação em duas etapas e guarda suas senhas em pastas. As senhas ficam cifradas no banco (AES-256-GCM) e só aparecem quando o usuário toca para ver. O que é excluído vai para a lixeira e pode ser restaurado em até 30 dias.
 
 ## Tecnologias
